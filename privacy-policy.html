@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SidePhone Privacy Policy / プライバシーポリシー</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --fg: #1d1d1f;
+      --muted: #6e6e73;
+      --card: #f5f5f7;
+      --border: #d2d2d7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111113;
+        --fg: #f5f5f7;
+        --muted: #a1a1a6;
+        --card: #1c1c1e;
+        --border: #38383a;
+      }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      margin: 0;
+      padding: 32px 20px 64px;
+      line-height: 1.7;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    h1 { font-size: 1.8rem; margin-bottom: 0.25rem; }
+    h2 { font-size: 1.25rem; margin-top: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { font-size: 1.05rem; margin-top: 1.25rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 16px 0;
+    }
+    ul { padding-left: 1.3rem; }
+    a { color: #0a84ff; }
+    hr { border: none; border-top: 1px solid var(--border); margin: 3rem 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>SidePhone プライバシーポリシー</h1>
+    <p class="meta">最終更新日: 2026年12月6日 / 対象アプリ: SidePhone (macOS / iOS / Android)</p>
+
+    <div class="card">
+      <strong>概要:</strong> SidePhone は、ユーザーのローカル環境（USB または同一 Wi-Fi / ローカルホットスポット）内のみで動作します。画面映像・操作入力・クリップボード内容・アプリ一覧・個人情報を開発者または第三者のサーバーへ送信・収集することは一切ありません。
+    </div>
+
+    <h2>1. 収集しないデータ</h2>
+    <ul>
+      <li>サブディスプレイ映像（画面録画・スクリーンキャプチャデータ）</li>
+      <li>キーボード・マウス・トラックパッドの入力内容</li>
+      <li>Mac とスマートフォン間で同期されるクリップボードのテキストおよび画像</li>
+      <li>Android 端末のインストール済みアプリ一覧（一発起動ショートカット選択時のみ、ローカルの Mac 画面上に一時表示されます）</li>
+      <li>アカウント情報、位置情報、解析ログ・トラッキングデータ、広告識別子</li>
+    </ul>
+
+    <h2>2. 通信とセキュリティ</h2>
+    <ul>
+      <li><strong>ローカル通信のみ:</strong> すべての映像伝送・入力転送・クリップボード同期は、USB ケーブルまたは同一ローカルネットワーク上で端末同士が直接通信します。</li>
+      <li><strong>暗号化と認証:</strong> Wi-Fi 経由のサブ画面通信は、端末ごとに生成されたペアリングキーと前方秘匿性（PFS）を備えた TLS 暗号化および初回接続承認ダイアログで保護されます。</li>
+      <li><strong>端末内保存:</strong> ペアリングキーや設定情報は、各端末内の保護された領域（iOS Keychain、Android Private Storage、Mac Application Support）にのみ保存されます。</li>
+    </ul>
+
+    <h2>3. 権限の利用目的</h2>
+    <h3>iOS / macOS</h3>
+    <ul>
+      <li><strong>ローカルネットワーク / Bonjour:</strong> 同一ネットワーク上の Mac と iPhone を自動検出し、サブディスプレイ映像・タッチ操作を送受信するために使用します。</li>
+      <li><strong>画面収録・アクセシビリティ（macOS）:</strong> 仮想ディスプレイ映像のキャプチャと、スマホからのタッチ操作およびショートカット変換を処理するために使用します。</li>
+    </ul>
+
+    <h3>Android</h3>
+    <ul>
+      <li><strong>ネットワーク / Wi-Fi / 付近の Wi-Fi デバイス:</strong> 同一 Wi-Fi 上の Mac との自動検出・接続、および外出先でのローカル専用ホットスポット通信に使用します。位置情報の追跡には使用しません。</li>
+      <li><strong>フォアグラウンドサービス（特別用途 / メディア投影）:</strong> サブ画面表示、暗号化コンパニオン連携、およびローカルホットスポット接続をバックグラウンドで安定維持するために使用します。</li>
+      <li><strong>他のアプリの上に重ねて表示 / 通知:</strong> クリップボード連携補助や接続中ステータス通知の表示に使用します。</li>
+    </ul>
+
+    <h2>4. サポート連絡先・お問い合わせ</h2>
+    <p>本プライバシーポリシーまたはアプリに関するお問い合わせは、以下までご連絡ください。</p>
+    <ul>
+      <li>開発者: Takashi Itani</li>
+      <li>メール: <a href="mailto:ciccopen@gmail.com">ciccopen@gmail.com</a></li>
+    </ul>
+
+    <hr />
+
+    <h1>SidePhone Privacy Policy (English)</h1>
+    <p class="meta">Last Updated: December 6, 2026 / Applies to: SidePhone (macOS / iOS / Android)</p>
+
+    <div class="card">
+      <strong>Summary:</strong> SidePhone operates strictly within your local environment (USB or local Wi-Fi / local hotspot). We do not collect, store, or transmit your screen video, input events, clipboard contents, installed app lists, or personal information to any external server or third party.
+    </div>
+
+    <h2>1. Data We Do Not Collect</h2>
+    <ul>
+      <li>Sub-display video streams or screen capture frames</li>
+      <li>Keyboard, mouse, or trackpad input events</li>
+      <li>Clipboard text or images synchronized between your Mac and mobile device</li>
+      <li>Installed Android app lists (used solely locally on your Mac to pick app-launch shortcuts)</li>
+      <li>User accounts, location tracking, analytics telemetry, or advertising identifiers</li>
+    </ul>
+
+    <h2>2. Local Communication &amp; Security</h2>
+    <ul>
+      <li><strong>Local-Only Traffic:</strong> All video streaming, HID input, and clipboard sync traffic stays strictly between your devices over USB or your local network.</li>
+      <li><strong>Encryption &amp; Consent:</strong> Wireless sub-display connections use per-Mac pairing keys, Forward Secrecy TLS encryption, and an explicit on-screen approval prompt on first Wi-Fi connection.</li>
+      <li><strong>On-Device Storage:</strong> Pairing credentials and user preferences are stored exclusively in local protected storage (iOS Keychain, Android Private Storage, macOS Application Support).</li>
+    </ul>
+
+    <h2>3. Purpose of Device Permissions</h2>
+    <ul>
+      <li><strong>Local Network / Nearby Wi-Fi Devices:</strong> Used solely to discover and connect your Mac and phone on the same network or local-only hotspot (never used for location tracking).</li>
+      <li><strong>Foreground Services (Special Use / Media Projection on Android):</strong> Keeps sub-display streaming, local hotspot tethering, and companion clipboard sync active reliably while connected.</li>
+      <li><strong>Screen Recording &amp; Accessibility (macOS):</strong> Required to capture the virtual display and translate touch/keyboard/trackpad events.</li>
+    </ul>
+
+    <h2>4. Contact</h2>
+    <ul>
+      <li>Developer: Takashi Itani</li>
+      <li>Email: <a href="mailto:ciccopen@gmail.com">ciccopen@gmail.com</a></li>
+    </ul>
+  </main>
+</body>
+</html>
