@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SidePhone ユーザーマニュアル（v0.9.0）</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f8f3;
+      --surface-alt: #f8fafc;
+      --citrus: #d8e63c;
+      --citrus-soft: #f4f9d2;
+      --citrus-deep: #9eb00e;
+      --ink: #1d222b;
+      --muted: #555e6b;
+      --border: #e6e9dc;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow: 0 12px 32px rgba(29, 34, 43, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--citrus);
+      border: 2px solid var(--ink);
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover {
+      background: var(--citrus-soft);
+      color: var(--ink);
+    }
+
+    /* Layout */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 36px 24px 44px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 32px;
+      margin-bottom: 48px;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--citrus);
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 680px;
+      margin: 0 auto 26px;
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 12px 22px;
+      border-radius: 999px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(29, 34, 43, 0.1);
+    }
+    .btn-primary {
+      background: var(--citrus);
+      color: var(--ink);
+      border: 2px solid var(--citrus);
+    }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--ink);
+      border: 2px solid var(--border);
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 56px;
+      scroll-margin-top: 84px;
+    }
+    .section-tag {
+      display: inline-block;
+      background: var(--citrus-soft);
+      border: 1.5px solid var(--citrus);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    p + p { margin-top: 10px; }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+    .card {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .card.citrus {
+      background: var(--citrus-soft);
+      border-color: var(--citrus);
+    }
+    .card.soft {
+      background: var(--surface);
+      box-shadow: none;
+    }
+
+    /* Steps */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .step {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+    }
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--citrus);
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1.5px solid var(--border);
+    }
+    th {
+      background: var(--surface);
+      font-weight: 800;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Lists & Badges */
+    ul {
+      padding-left: 1.35rem;
+      margin-top: 8px;
+    }
+    li + li { margin-top: 6px; }
+
+    kbd {
+      display: inline-block;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-bottom-width: 3px;
+      border-radius: 8px;
+      padding: 1px 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .chip {
+      display: inline-block;
+      background: var(--citrus-soft);
+      border: 1.5px solid var(--citrus);
+      border-radius: 10px;
+      padding: 2px 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    /* Notice box */
+    .notice {
+      background: var(--surface-alt);
+      border-left: 5px solid var(--citrus);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 18px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+    .notice strong { color: var(--ink); }
+
+    /* FAQ */
+    details {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+    }
+    details + details { margin-top: 12px; }
+    summary {
+      font-weight: 800;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    summary::after {
+      content: "+";
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--citrus-deep);
+    }
+    details[open] summary::after { content: "−"; }
+    details p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Video Section */
+    .video-card {
+      background: #ffffff;
+      border: 2.5px solid var(--citrus);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-top: 16px;
+    }
+    .video-card video {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 9;
+      background: #ffffff;
+    }
+    .chapter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border-top: 1.5px solid var(--border);
+    }
+    .chapter-btn {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .chapter-btn:hover {
+      background: var(--citrus-soft);
+      border-color: var(--citrus);
+    }
+
+    footer {
+      border-top: 1.5px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a {
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a href="#" class="brand">
+      <span class="brand-dot"></span>
+      <span>SidePhone マニュアル</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#demo">デモ動画</a>
+      <a href="#overview">できること</a>
+      <a href="#setup">初期設定</a>
+      <a href="#control">スマホ操作</a>
+      <a href="#subdisplay">拡張ディスプレイ</a>
+      <a href="#offline">外出先接続</a>
+      <a href="#faq">Q&amp;A</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <div class="hero">
+    <span class="pill">SidePhone v0.9.0 パブリックベータ</span>
+    <h1>スマホのパワーを、Mac の一部に</h1>
+    <p>
+      SidePhone は、お手持ちのスマートフォンを <strong>「Mac のキーボード＆トラックパッドで直接操作できる端末」</strong> および <strong>「Mac の拡張ディスプレイ」</strong> として活用できるローカル連携アプリです。
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/ciccopen-pixel/SidePhone/releases/tag/v0.9.0-beta" target="_blank" rel="noopener">Mac 版 / Android 版をダウンロード</a>
+      <a class="btn btn-outline" href="https://testflight.apple.com/join/7c1VVQZt" target="_blank" rel="noopener">iPhone 版（TestFlight）に参加</a>
+    </div>
+  </div>
+
+  <!-- Demo Video -->
+  <section id="demo">
+    <span class="section-tag">デモ動画（58 秒）</span>
+    <h2>実際の動作を動画で見る</h2>
+    <p>Mac と Android の同時実機録画で、スマホ直接操作・相互コピペ・拡張ディスプレイ・外出先オフライン接続の流れを 1 分以内で確認できます。</p>
+    <div class="video-card">
+      <video id="demoVideo" controls playsinline preload="metadata" poster="manual-poster.png">
+        <source src="SidePhone-v0.9.0-demo-1080p.mp4" type="video/mp4" />
+        お使いのブラウザは HTML5 動画の再生に対応していません。
+      </video>
+      <div class="chapter-bar">
+        <button class="chapter-btn" type="button" onclick="jumpTo(4)">0:04 ① スマホ直接操作</button>
+        <button class="chapter-btn" type="button" onclick="jumpTo(15)">0:15 ② 相互コピペ・変換</button>
+        <button class="chapter-btn" type="button" onclick="jumpTo(28)">0:28 ③ 拡張ディスプレイ</button>
+        <button class="chapter-btn" type="button" onclick="jumpTo(40)">0:40 ④ 外出先オフライン</button>
+        <button class="chapter-btn" type="button" onclick="jumpTo(48)">0:48 ⑤ USB・Wi-Fi 両対応</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. Overview -->
+  <section id="overview">
+    <span class="section-tag">1. 概要と対応機能</span>
+    <h2>SidePhone でできること</h2>
+    <p>ご利用には <strong>Mac 側にコンパニオンアプリ「SidePhone（macOS版）」</strong> のインストール・起動が必要です。すべての通信は USB またはローカル Wi-Fi で完結し、アカウント登録や外部サーバー通信は一切ありません。</p>
+
+    <div class="table-wrap" style="margin-top: 18px;">
+      <table>
+        <thead>
+          <tr>
+            <th>機能</th>
+            <th>Android</th>
+            <th>iPhone (iOS)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mac のキーボード＆トラックパッドでスマホを直接操作</strong></td>
+            <td><span class="chip">対応</span></td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>テキスト・画像の相互コピペ（Mac ⇄ スマホ）</strong></td>
+            <td><span class="chip">対応</span></td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>Mac ショートカット自動変換 ＆ アプリ一発起動</strong></td>
+            <td><span class="chip">対応</span></td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>Mac の拡張ディスプレイ化（60Hz・タッチ操作対応）</strong></td>
+            <td><span class="chip">対応</span></td>
+            <td><span class="chip">対応</span></td>
+          </tr>
+          <tr>
+            <td><strong>Mac ウインドウのスマホ画面への一発移動（⌃⌥P）</strong></td>
+            <td><span class="chip">対応</span></td>
+            <td><span class="chip">対応</span></td>
+          </tr>
+          <tr>
+            <td><strong>外出先オフライン専用 Wi-Fi（ルーター不要・ギガ消費ゼロ）</strong></td>
+            <td><span class="chip">対応</span></td>
+            <td>USB / テザリング対応</td>
+          </tr>
+          <tr>
+            <td><strong>USB 有線 ＆ TLS 暗号化 Wi-Fi 両対応</strong></td>
+            <td><span class="chip">対応</span></td>
+            <td><span class="chip">対応</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="notice">
+      <strong>ご注意：</strong> SidePhone は<strong>手元の Mac とスマホをローカル接続</strong>するアプリです。外出先から自宅の Mac をインターネット越しに遠隔操作するアプリではありません。
+    </div>
+  </section>
+
+  <!-- 2. Initial Setup -->
+  <section id="setup">
+    <span class="section-tag">2. 初回セットアップ</span>
+    <h2>Mac 版のインストールと権限許可</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h3>Mac 版をインストールする</h3>
+          <p>ダウンロードした <code>SidePhone-0.9.0-mac.dmg</code> を開き、<strong>SidePhone.app</strong> を <strong>Applications（アプリケーション）</strong> フォルダへドラッグ＆ドロップして起動します（Apple 公証済みのためそのまま開けます）。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h3>macOS の権限を許可する（初回のみ）</h3>
+          <p><strong>システム設定 → プライバシーとセキュリティ</strong> から以下を ON にしてください：</p>
+          <ul>
+            <li><strong>画面収録とシステムオーディオ録音</strong>：拡張ディスプレイの映像をスマホへ送るために必要です。</li>
+            <li><strong>アクセシビリティ</strong>：カーソル往復・ショートカット変換・タッチ操作の反映に必要です。</li>
+            <li><strong>ローカルネットワーク</strong>：同一 Wi-Fi 上のスマホを自動検出するために必要です。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h3>スマホアプリをインストールする</h3>
+          <ul>
+            <li><strong>Android</strong>：Google Play クローズドテスト、または GitHub Releases の <code>SidePhone-0.9.0-android-release.apk</code> をインストール。</li>
+            <li><strong>iPhone</strong>：Apple 公式の「TestFlight」アプリを入れ、<a href="https://testflight.apple.com/join/7c1VVQZt" target="_blank" rel="noopener">TestFlight 参加リンク</a> からインストール。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Smartphone Control -->
+  <section id="control">
+    <span class="section-tag">3. スマホ直接操作（Android）</span>
+    <h2>Mac の入力で Android スマホを操作する</h2>
+    <p>Mac 画面の端へマウスカーソルを動かすだけで、隣の Android スマホへカーソルが移動し、Mac のキーボードとトラックパッドでそのままスマホのアプリ（AI アプリやブラウザ、チャット等）を操作できます。</p>
+
+    <div class="grid-2">
+      <div class="card citrus">
+        <h3>カーソル往復 ＆ トラックパッド操作</h3>
+        <ul>
+          <li>Mac 画面の指定した端（左端／右端など）へカーソルを動かすと Android へシームレスに移動します。</li>
+          <li>トラックパッドの慣性スクロール・ピンチ拡大縮小・ジェスチャに対応しています。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>テキスト・画像の相互コピペ</h3>
+        <ul>
+          <li>Mac ⇄ Android 間で <strong>テキスト（最大 512 KB）</strong> と <strong>画像（最大 12 MB）</strong> をそのまま <kbd>⌘C</kbd> / <kbd>⌘V</kbd> できます。</li>
+          <li>Mac の Finder で選んだ画像ファイル 1 枚を <kbd>⌘C</kbd> してスマホへ貼り付けることも可能です。</li>
+          <li><kbd>⌃</kbd>+<kbd>⇧</kbd>+<kbd>⌘</kbd>+<kbd>3</kbd> で Android 画面のスクリーンショットを Mac のクリップボードへ直接コピーできます。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>ショートカット自動変換</h3>
+        <ul>
+          <li>Mac の <kbd>⌘C</kbd> / <kbd>⌘V</kbd> / <kbd>⌘A</kbd> / <kbd>⌘Z</kbd> などを Android の <kbd>Ctrl</kbd> 系ショートカットへ自動変換します。</li>
+          <li>Mac アプリの「ショートカット設定」から、自分の好みに合わせてキー割り当てを編集・並べ替え・JSON 保存できます。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Android アプリの 1 キー一発起動</h3>
+        <ul>
+          <li>Mac アプリの設定画面から Android にインストール済みのアプリ一覧を取得し、ショートカット 1 発で起動＆そのまま操作移行できます。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>コピペ対応範囲について：</strong> 現在の v0.9.0 で <kbd>⌘C</kbd> / <kbd>⌘V</kbd> できるのは <strong>テキストと画像</strong> です。PDF や ZIP などの一般ファイル相互コピペは今後のアップデートで対応予定です。
+    </div>
+  </section>
+
+  <!-- 4. Sub-display -->
+  <section id="subdisplay">
+    <span class="section-tag">4. 拡張ディスプレイ（iPhone / Android）</span>
+    <h2>スマホを Mac の拡張ディスプレイにする</h2>
+
+    <div class="grid-2">
+      <div class="card citrus">
+        <h3>USB 有線接続（おすすめ）</h3>
+        <p>Mac とスマホを USB ケーブルで繋ぎ、スマホアプリ上の <strong>「USB 有線で Mac に接続」</strong> をタップします。充電しながら超低遅延・滑らかな 60Hz で表示できます。</p>
+      </div>
+      <div class="card">
+        <h3>Wi-Fi 無線接続（TLS 暗号化）</h3>
+        <p>Mac とスマホを同じ Wi-Fi に繋ぐと自動で Mac が一覧に表示されます。タップして初回のみ Mac 側の承認ダイアログを許可すると、前方秘匿性（PFS）を備えた TLS 暗号化で接続されます。</p>
+      </div>
+    </div>
+
+    <div class="card soft" style="margin-top: 18px;">
+      <h3>便利な操作のポイント</h3>
+      <ul>
+        <li><strong>ウインドウを一発移動</strong>：Mac で <kbd>⌃</kbd>+<kbd>⌥</kbd>+<kbd>P</kbd> を押すと、現在アクティブなウインドウをスマホの拡張画面へ即移動できます。</li>
+        <li><strong>タッチ操作にも対応</strong>：タップでクリック、2 本指でスクロール、長押しで右クリックとして Mac へフィードバックされます。</li>
+        <li><strong>縦横自動回転 ＆ 解像度記憶</strong>：スマホを縦・横に傾けると自動で向きを追従し、端末ごとの前回の解像度設定を記憶します。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. Offline & Tethering -->
+  <section id="offline">
+    <span class="section-tag">5. 外出先での利用</span>
+    <h2>ルーター不要・オフラインでもつながる</h2>
+    <div class="grid-2">
+      <div class="card citrus">
+        <h3>オフライン専用 Wi-Fi（Android・ギガ消費ゼロ）</h3>
+        <ol style="padding-left: 1.3rem; margin-top: 8px;">
+          <li>Android アプリの <strong>「外出先無線」</strong> タブを開きます。</li>
+          <li><strong>「オフライン専用 Wi-Fi を開始」</strong> をタップすると、ローカル専用の SSID（例：<code>AndroidShare_xxxx</code>）とパスワードが自動発行されます。</li>
+          <li>Mac の Wi-Fi をその SSID に繋ぐだけで SidePhone が自動接続します。公衆 Wi-Fi 不要・モバイル通信量の消費もゼロです。</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>テザリング経由（ネット併用）</h3>
+        <p>外出先で Mac もインターネットに繋ぎたい場合は、スマホのテザリング（インターネット共有）に Mac とスマホを接続した状態でも SidePhone が自動検出して動作します。</p>
+        <p style="margin-top: 8px; color: var(--muted); font-size: 0.92rem;">※ USB ケーブル 1 本で繋ぐ方法も外出先で最も安定しておすすめです。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ -->
+  <section id="faq">
+    <span class="section-tag">6. よくある質問・トラブル対策</span>
+    <h2>困ったときは</h2>
+
+    <details>
+      <summary>Wi-Fi で Mac が検出されません</summary>
+      <p>Mac とスマホが同じ Wi-Fi に接続されているか確認してください。また、Mac の「システム設定 → プライバシーとセキュリティ → ローカルネットワーク」で SidePhone が ON になっているか確認してください。カフェや会社など端末間通信（プライバシーセパレーター）が遮断されている Wi-Fi では検出できないため、USB 接続または「外出先無線」をご利用ください。</p>
+    </details>
+
+    <details>
+      <summary>Mac のカーソルが Android スマホ側へ移動しません</summary>
+      <p>Mac の「システム設定 → プライバシーとセキュリティ → アクセシビリティ」で SidePhone が許可されているか確認してください。アプリを更新した直後は、一度チェックを外して付け直すと改善する場合があります。</p>
+    </details>
+
+    <details>
+      <summary>映像や操作内容が外部サーバーに送信されることはありますか？</summary>
+      <p>いいえ、一切ありません。すべての映像・入力・クリップボード同期は USB または同一ローカルネットワーク内で端末同士が直接通信します。詳しくは <a href="https://ciccopen-pixel.github.io/SidePhone/privacy-policy.html" target="_blank" rel="noopener">プライバシーポリシー</a> をご覧ください。</p>
+    </details>
+
+    <details>
+      <summary>不具合報告や要望はどこから送れますか？</summary>
+      <p>Mac アプリの「設定 → 不具合報告」ボタン、またはメール（<a href="mailto:cicco.dev@gmail.com">cicco.dev@gmail.com</a>）までお気軽にご連絡ください。診断ログにはペアリングキーやクリップボード内容などの個人情報は含まれません。</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p><strong>SidePhone</strong> v0.9.0 Public Beta — Developed by Takashi Itani</p>
+  <p style="margin-top: 8px;">
+    <a href="https://github.com/ciccopen-pixel/SidePhone/releases/tag/v0.9.0-beta" target="_blank" rel="noopener">ダウンロード (GitHub Releases)</a> ・
+    <a href="https://testflight.apple.com/join/7c1VVQZt" target="_blank" rel="noopener">iOS TestFlight</a> ・
+    <a href="https://ciccopen-pixel.github.io/SidePhone/privacy-policy.html" target="_blank" rel="noopener">プライバシーポリシー</a> ・
+    <a href="mailto:cicco.dev@gmail.com">お問い合わせ</a>
+  </p>
+</footer>
+
+<script>
+  function jumpTo(sec) {
+    const v = document.getElementById('demoVideo');
+    if (!v) return;
+    v.currentTime = sec;
+    v.play();
+  }
+</script>
+</body>
+</html>
