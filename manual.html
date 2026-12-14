@@ -32,6 +32,11 @@
       color: var(--ink);
       line-height: 1.75;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    code {
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     /* Top Nav */
@@ -192,7 +197,7 @@
     /* Cards & Grids */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
       gap: 18px;
       margin-top: 16px;
     }
@@ -227,6 +232,10 @@
       border: 2px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 22px 24px;
+    }
+    .step > div:last-child {
+      min-width: 0;
+      flex: 1;
     }
     .step-num {
       width: 38px;
@@ -293,6 +302,7 @@
       padding: 2px 10px;
       font-size: 0.86rem;
       font-weight: 800;
+      white-space: nowrap;
     }
 
     /* Notice box */
@@ -390,6 +400,158 @@
       font-weight: 700;
       text-decoration: underline;
       text-underline-offset: 3px;
+    }
+
+    /* Mobile responsive layout */
+    @media (max-width: 680px) {
+      .nav-inner {
+        padding: 10px 14px;
+        gap: 8px;
+      }
+      .brand {
+        font-size: 1.05rem;
+      }
+      .nav-links {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px;
+        padding-bottom: 2px;
+        font-size: 0.82rem;
+      }
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+      .nav-links a {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 5px 10px;
+        background: var(--surface);
+      }
+
+      main {
+        padding: 20px 14px 64px;
+      }
+      section {
+        margin-bottom: 40px;
+        scroll-margin-top: 104px;
+      }
+      h2 {
+        font-size: 1.35rem;
+        line-height: 1.35;
+        margin-bottom: 14px;
+      }
+      h3 {
+        font-size: 1.04rem;
+      }
+
+      .hero {
+        padding: 24px 16px 26px;
+        border-radius: 22px;
+        margin-bottom: 36px;
+      }
+      .pill {
+        font-size: 0.8rem;
+        padding: 5px 14px;
+        margin-bottom: 12px;
+      }
+      .hero h1 {
+        font-size: 1.55rem;
+        line-height: 1.3;
+      }
+      .hero p {
+        font-size: 0.93rem;
+        margin-bottom: 20px;
+        text-align: left;
+      }
+      .cta-row {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .btn {
+        width: 100%;
+        justify-content: center;
+        font-size: 0.9rem;
+        padding: 12px 16px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .card {
+        padding: 18px 16px;
+        border-radius: 18px;
+      }
+
+      .steps {
+        gap: 12px;
+      }
+      .step {
+        flex-direction: column;
+        gap: 10px;
+        padding: 16px;
+        border-radius: 18px;
+      }
+      .step-num {
+        width: 32px;
+        height: 32px;
+        font-size: 0.95rem;
+      }
+
+      .table-wrap {
+        border-radius: 16px;
+      }
+      table {
+        font-size: 0.82rem;
+      }
+      th, td {
+        padding: 10px 8px;
+      }
+      th:nth-child(2), td:nth-child(2),
+      th:nth-child(3), td:nth-child(3) {
+        text-align: center;
+        white-space: nowrap;
+        width: 1%;
+      }
+      .chip {
+        padding: 2px 8px;
+        font-size: 0.76rem;
+      }
+
+      .notice {
+        padding: 14px 14px;
+        font-size: 0.88rem;
+      }
+      details {
+        padding: 14px 14px;
+      }
+      summary {
+        font-size: 0.94rem;
+      }
+      details p {
+        font-size: 0.88rem;
+      }
+
+      .video-card {
+        border-radius: 18px;
+      }
+      .chapter-bar {
+        padding: 10px 12px;
+        gap: 6px;
+      }
+      .chapter-btn {
+        font-size: 0.78rem;
+        padding: 5px 10px;
+      }
+
+      footer {
+        padding: 24px 16px;
+        font-size: 0.84rem;
+        line-height: 1.9;
+      }
     }
   </style>
 </head>
@@ -491,7 +653,7 @@
           <tr>
             <td><strong>外出先オフライン専用 Wi-Fi（ルーター不要・ギガ消費ゼロ）</strong></td>
             <td><span class="chip">対応</span></td>
-            <td>USB / テザリング対応</td>
+            <td><span class="chip">対応</span></td>
           </tr>
           <tr>
             <td><strong>USB 有線 ＆ TLS 暗号化 Wi-Fi 両対応</strong></td>
@@ -503,7 +665,11 @@
     </div>
 
     <div class="notice">
-      <strong>ご注意：</strong> SidePhone は<strong>手元の Mac とスマホをローカル接続</strong>するアプリです。外出先から自宅の Mac をインターネット越しに遠隔操作するアプリではありません。
+      <strong>ご注意：</strong>
+      <ul>
+        <li>SidePhone は<strong>手元の Mac とスマホをローカル接続</strong>するアプリです。外出先から自宅の Mac をインターネット越しに遠隔操作するアプリではありません。</li>
+        <li>Android の<strong>スマホ直接操作（カーソル・キーボード）を Wi-Fi 接続</strong>でご利用になる場合は、Android の開発者向けオプションで<strong>「ワイヤレスデバッグ」をオン</strong>にする必要があります（通常モードの USB 接続や、サブ画面・相互コピペの Wi-Fi 接続では不要です）。</li>
+      </ul>
     </div>
   </section>
 
@@ -536,7 +702,7 @@
         <div>
           <h3>スマホアプリをインストールする</h3>
           <ul>
-            <li><strong>Android</strong>：Google Play クローズドテスト、または GitHub Releases の <code>SidePhone-0.9.0-android-release.apk</code> をインストール。</li>
+            <li><strong>Android</strong>：① <a href="https://groups.google.com/g/sidephone-testers" target="_blank" rel="noopener">Google グループに参加</a> → ② <a href="https://play.google.com/apps/testing/com.cicco.sidephone.android" target="_blank" rel="noopener">Google Play クローズドテスト参加ページ</a> からインストール。</li>
             <li><strong>iPhone</strong>：Apple 公式の「TestFlight」アプリを入れ、<a href="https://testflight.apple.com/join/7c1VVQZt" target="_blank" rel="noopener">TestFlight 参加リンク</a> からインストール。</li>
           </ul>
         </div>
@@ -582,6 +748,14 @@
     </div>
 
     <div class="notice">
+      <strong>接続方式について（重要）：</strong>
+      <ul>
+        <li><strong>通常モード（開発者モード不要）</strong>：Android のスマホ直接操作は <strong>USB ケーブル接続のみ</strong> に対応します（サブ画面表示と相互コピペは開発者モード不要で Wi-Fi でも利用できます）。</li>
+        <li><strong>無線（Wi-Fi / 外出先オフライン無線）でスマホ直接操作を使う場合</strong>：Android の <strong>「開発者向けオプション → ワイヤレスデバッグ」</strong>（または USB 接続からの Wi-Fi 切替）を有効にし、Mac 側の接続方式を「Wi-Fi接続（開発者モード）」または「自動選択（開発者モード）」へ切り替えてください。</li>
+      </ul>
+    </div>
+
+    <div class="notice">
       <strong>コピペ対応範囲について：</strong> 現在の v0.9.0 で <kbd>⌘C</kbd> / <kbd>⌘V</kbd> できるのは <strong>テキストと画像</strong> です。PDF や ZIP などの一般ファイル相互コピペは今後のアップデートで対応予定です。
     </div>
   </section>
@@ -624,6 +798,7 @@
           <li><strong>「オフライン専用 Wi-Fi を開始」</strong> をタップすると、ローカル専用の SSID（例：<code>AndroidShare_xxxx</code>）とパスワードが自動発行されます。</li>
           <li>Mac の Wi-Fi をその SSID に繋ぐだけで SidePhone が自動接続します。公衆 Wi-Fi 不要・モバイル通信量の消費もゼロです。</li>
         </ol>
+        <p style="margin-top: 8px; color: var(--muted); font-size: 0.9rem;">※ サブ画面表示・相互コピペは開発者モード不要で利用できます。外出先無線でスマホ直接操作（カーソル移動）を使う場合は開発者モードが必要です。</p>
       </div>
       <div class="card">
         <h3>テザリング経由（ネット併用）</h3>
@@ -645,7 +820,7 @@
 
     <details>
       <summary>Mac のカーソルが Android スマホ側へ移動しません</summary>
-      <p>Mac の「システム設定 → プライバシーとセキュリティ → アクセシビリティ」で SidePhone が許可されているか確認してください。アプリを更新した直後は、一度チェックを外して付け直すと改善する場合があります。</p>
+      <p>Mac アプリの「スマホ操作」タブにある <strong>「動作チェック」</strong> ボタンを押すと、原因と対応内容を確認できます。また、通常モード（開発者モード不要）のスマホ直接操作は <strong>USB ケーブル接続のみ</strong> 対応です（無線で操作したい場合は Android の開発者モード／ワイヤレスデバッグを有効にしてください）。アプリを更新した直後は「システム設定 → プライバシーとセキュリティ → アクセシビリティ」で SidePhone のチェックを一度外して付け直すと改善する場合があります。</p>
     </details>
 
     <details>

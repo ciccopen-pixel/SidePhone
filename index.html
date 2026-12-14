@@ -18,7 +18,7 @@
   <meta name="twitter:description" content="MacBook Neo（8GB）の画面の狭さとメモリ不足を手元のスマホで解決するネイティブアプリ。無料ベータ公開中。" />
   <meta name="twitter:image" content="https://ciccopen-pixel.github.io/SidePhone/x-0-hero-banner.png" />
 
-  <link rel="icon" type="image/png" href="app-icon-512x512.png" />
+  <link rel="icon" type="image/png" href="assets/app-icon-512x512.png" />
 
   <!-- Fonts: Geometric Sans + Editorial Japanese + Technical Monospace -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -819,7 +819,7 @@
       text-underline-offset: 3px;
     }
 
-    /* High-contrast pure-black terminal card (Stitch Loop signature) */
+    /* Clean light Quickstart card matching the rest of the LP */
     .terminal-outer {
       background: var(--surface-card);
       border: 1px solid var(--border-white);
@@ -829,42 +829,82 @@
     }
 
     .terminal-window {
-      background: var(--surface-dark);
-      color: #EAECE4;
+      background: #F6F8F0;
+      color: var(--ink-primary);
+      border: 1px solid rgba(22, 24, 21, 0.07);
       border-radius: 20px;
-      padding: 24px 28px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      line-height: 1.85;
+      padding: 22px 26px;
+      font-size: 14px;
+      line-height: 1.8;
     }
 
-    .term-dots {
+    .term-header {
       display: flex;
-      gap: 7px;
-      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(22, 24, 21, 0.08);
     }
 
-    .term-dots span {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.18);
+    .term-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
     }
 
-    .term-dots span:first-child { background: #E3F04F; }
+    .term-manual-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #E3F04F;
+      color: var(--ink-primary);
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .term-manual-link:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(22, 24, 21, 0.1);
+    }
 
     .term-line {
       display: flex;
+      align-items: baseline;
       gap: 12px;
+      padding: 4px 0;
     }
 
     .term-prompt {
-      color: #DFEB4E;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #E8F268;
+      color: var(--ink-primary);
+      font-size: 12.5px;
+      font-weight: 800;
       user-select: none;
+      flex-shrink: 0;
     }
 
     .term-muted {
-      color: #8E9484;
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+    }
+
+    .term-highlight {
+      font-weight: 700;
+      color: var(--ink-primary);
     }
 
     .term-caption {
@@ -1117,8 +1157,9 @@
                 <h3 class="card-heading">Mac のキーボード＆トラックパッドで、Android を直接操作。</h3>
                 <p class="card-body">
                   画面端へカーソルを動かすだけで、横に置いた Android スマホへシームレスに移動。
-                  <span class="inline-pill">開発者モード不要</span> の AOA 2.0 USB HID に対応し、
+                  <span class="inline-pill">開発者モード不要</span> の AOA 2.0 USB HID（USB 有線）に対応し、
                   2 本指スクロールやピンチ、さらに <span class="inline-pill">⌘C → Ctrl+C</span> の自動変換までネイティブに動作します。
+                  ※無線（Wi-Fi）でスマホ直接操作を使う場合は Android の開発者モード（ワイヤレスデバッグ）が必要です。
                 </p>
                 <div class="metric-row">
                   <span class="metric-badge">Mac メモリ消費 <span class="val">0 MB</span></span>
@@ -1244,12 +1285,12 @@
               <div>
                 <h3 class="card-heading">ケーブルレスで、デスクをミニマルに。</h3>
                 <p class="card-body">
-                  同じ Wi-Fi ネットワーク上なら Bonjour で Mac を自動検出。前方秘匿性（ECDHE-PSK）を備えた TLS 暗号化と初回承認ダイアログで安心して使えます。
+                  同じ Wi-Fi ネットワーク上なら Bonjour で Mac を自動検出。サブ画面表示や相互コピペは開発者モード不要・TLS 暗号化でそのまま使えます（Android の無線スマホ直接操作のみ開発者モード／ワイヤレスデバッグが必要です）。
                 </p>
                 <ul class="carousel-points">
-                  <li><span>同じ Wi-Fi で Mac を自動検出</span><span class="pill-ok">BONJOUR</span></li>
+                  <li><span>サブ画面・相互コピペは開発者モード不要で Wi-Fi 対応</span><span class="pill-ok">BONJOUR</span></li>
                   <li><span>TLS_ECDHE_PSK ＋ 256-bit 端末承認</span><span class="pill-ok">ENCRYPTED</span></li>
-                  <li><span>USB ケーブルを抜いても自動で Wi-Fi 継続</span><span class="pill-ok">SEAMLESS</span></li>
+                  <li><span>無線でのスマホ直接操作は開発者モード（ワイヤレスデバッグ）対応</span><span class="pill-ok">DEV MODE</span></li>
                 </ul>
               </div>
               <div class="visual-frame">
@@ -1262,7 +1303,7 @@
               <div>
                 <h3 class="card-heading">カフェや新幹線でも、ギガ消費ゼロ。</h3>
                 <p class="card-body">
-                  公衆 Wi-Fi やルーターがない外出先でも、スマホのローカル専用スポット（LocalOnlyHotspot）で Mac と直接接続。モバイル通信量は一切消費しません。
+                  公衆 Wi-Fi やルーターがない外出先でも、スマホのローカル専用スポット（LocalOnlyHotspot）で Mac と直接接続。サブ画面や相互コピペをモバイル通信量ゼロで使えます（無線でのスマホ直接操作には開発者モードが必要です）。
                 </p>
                 <ul class="carousel-points">
                   <li><span>ルーター・公衆 Wi-Fi 不要の直接ローカル接続</span><span class="pill-ok">OFFLINE</span></li>
@@ -1340,7 +1381,6 @@
             <div>
               <a href="https://groups.google.com/g/sidephone-testers" target="_blank" rel="noopener" class="dl-btn primary" style="margin-bottom:8px;">① Google グループに参加</a>
               <a href="https://play.google.com/apps/testing/com.cicco.sidephone.android" target="_blank" rel="noopener" class="dl-btn secondary">② Google Play でテスト参加</a>
-              <a href="https://github.com/ciccopen-pixel/SidePhone/releases/download/v0.9.0-beta/SidePhone-0.9.0-android-release.apk" class="dl-sublink">または直配布 APK をダウンロード</a>
             </div>
           </div>
 
@@ -1360,14 +1400,17 @@
           </div>
         </div>
 
-        <!-- Dark Terminal Quickstart Card -->
+        <!-- Light Quickstart Card -->
         <div class="terminal-outer">
           <div class="terminal-window">
-            <div class="term-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="term-line"><span class="term-prompt">01</span><span>Mac に SidePhone-0.9.0-mac.dmg をインストールして起動</span></div>
-            <div class="term-line"><span class="term-prompt">02</span><span>スマホ（Android / iPhone）に SidePhone アプリをインストール</span></div>
-            <div class="term-line"><span class="term-prompt">03</span><span>USB ケーブルで繋ぐだけ <span class="term-muted"># アカウント登録不要・開発者モード不要</span></span></div>
-            <div class="term-line"><span class="term-prompt">✓</span><span style="color:#DFEB4E;">Mac の画面端へカーソルを動かすと、そのままスマホ操作がスタート！</span></div>
+            <div class="term-header">
+              <span class="term-title">かんたん 3 ステップではじめる</span>
+              <a class="term-manual-link" href="https://ciccopen-pixel.github.io/SidePhone/manual.html" target="_blank" rel="noopener">詳しい使い方・マニュアルを見る →</a>
+            </div>
+            <div class="term-line"><span class="term-prompt">1</span><span>Mac に <code>SidePhone-0.9.0-mac.dmg</code> をインストールして起動</span></div>
+            <div class="term-line"><span class="term-prompt">2</span><span>スマホ（Android / iPhone）に SidePhone アプリをインストール</span></div>
+            <div class="term-line"><span class="term-prompt">3</span><span>USB ケーブルで繋ぐだけ <span class="term-muted">（アカウント登録不要・開発者モード不要）</span></span></div>
+            <div class="term-line"><span class="term-prompt">✓</span><span class="term-highlight">Mac の画面端へカーソルを動かすと、そのままスマホ操作がスタート！</span></div>
           </div>
           <p class="term-caption">
             クラウドサーバーや会員登録は一切不要。動作報告やご要望は Discord または X（@daytona0675）までお気軽にどうぞ。
